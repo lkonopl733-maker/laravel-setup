@@ -19,6 +19,13 @@ class Task extends Model
         'due_date',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'due_date' => 'datetime',
+        ];
+    }
+
     public function project()
     {
         return $this->belongsTo(Project::class);

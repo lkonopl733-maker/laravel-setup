@@ -3,6 +3,7 @@
 namespace App\Listeners;
 
 use App\Events\TaskCreated;
+use App\Jobs\SendTelegramNotification;
 use Illuminate\Support\Facades\Log;
 
 class NotifyAssignee
@@ -18,5 +19,7 @@ class NotifyAssignee
                 'assigned_to' => $task->assigned_to,
             ]);
         }
+
+        SendTelegramNotification::dispatch($task);
     }
 }
